@@ -4,28 +4,28 @@
 class Poisonzero < Formula
   desc "Protects AI agent memory files from poisoning (fail-closed, AI-scored)"
   homepage "https://poisonzero.com"
-  version "1.16.109"
+  version "1.16.110"
   license :cannot_represent
 
   on_macos do
     on_arm do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-darwin-arm64"
-      sha256 "6e8ba5b17e6a8d3a6eb8b6205eae4fa2037989815683ac38908e14b83de67300"
+      sha256 "4c089122c4f6b502f50f87a1cebe9b7698950168e97e43c37aa393a5863838f2"
     end
     on_intel do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-darwin-amd64"
-      sha256 "3dbd4a66d36c18cf3fe277af0fa65fe600998f7b0499af9739a0e2b65935e970"
+      sha256 "81b209a036eadb12ced414a6fcc304fc7657ceb81749847726615a15aa28fab4"
     end
   end
 
   on_linux do
     on_arm do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-linux-arm64"
-      sha256 "c8320b0fed9c8fc72493146bc70f0dcc473d56df12291bb265b4dc9216c27e5f"
+      sha256 "a958eef0cd6868d986bb59c9957c14bc4f31b7194459cb642137271855e2be90"
     end
     on_intel do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-linux-amd64"
-      sha256 "ec264bb813a5ae20afc94b4f8421b90322334dfcf2359af7331ed3ecb43f8664"
+      sha256 "fbe72d68c7a45bf3c7d0d6679da478ecf9d5100b6ab0ac34de2a577294ad4d3b"
     end
   end
 
