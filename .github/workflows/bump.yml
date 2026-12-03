@@ -1,0 +1,63 @@
+# Keeps Formula/poisonzero.rb on the latest PoisonZero release, without any
+# secret: the release data is public (dl.poison0.com), SHA256SUMS is checked
+# against the cosign keyless signature of the core release workflow, and the
+# commit is pushed with this repo's own GITHUB_TOKEN.
+# Logic: scripts/self-bump.sh. Generator: scripts/update-homebrew-formula.js
+# (vendored, identical copy of the core repo's generator).
+name: Bump formula
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-formula
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      COSIGN_VERSION: v3.0.6
+      # sha256 of cosign-linux-amd64 v3.0.6 (sigstore/cosign cosign_checksums.txt)
+      COSIGN_SHA256: c956e5dfcac53d52bcf058360d579472f0c1d2d9b69f55209e256fe7783f4c74
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install cosign (pinned binary)
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/bin/cosign" \
+            "https://github.com/sigstore/cosign/releases/download/${COSIGN_VERSION}/cosign-linux-amd64"
+          echo "${COSIGN_SHA256}  $RUNNER_TEMP/bin/cosign" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bin/cosign"
+          echo "COSIGN=$RUNNER_TEMP/bin/cosign" >> "$GITHUB_ENV"
+
+      - name: Regenerate formula
+        id: bump
+        run: bash scripts/self-bump.sh
+
+      - name: Commit and push
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          git add Formula/poisonzero.rb
+          if git diff --cached --quiet; then
+            echo "Formula unchanged"
+            exit 0
+          fi
+          git config user.name "poisonzero-release-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "poisonzero v${VERSION}"
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "Not on master ($GITHUB_REF): commit not pushed (dry run)"
+            git show --stat HEAD
+            exit 0
+          fi
+          git push origin HEAD:master
