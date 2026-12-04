@@ -1,5 +1,6 @@
 # Keeps Formula/poisonzero.rb on the latest PoisonZero release, without any
-# secret: the release data is public (dl.poison0.com), SHA256SUMS is checked
+# secret: the release data is public (poisonzero.com/dl, dl.poison0.com as
+# fallback; Cloudflare refuses GitHub-hosted runners there), SHA256SUMS is checked
 # against the cosign keyless signature of the core release workflow, and the
 # commit is pushed with this repo's own GITHUB_TOKEN.
 # Logic: scripts/self-bump.sh. Generator: scripts/update-homebrew-formula.js
