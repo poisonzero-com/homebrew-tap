@@ -1,31 +1,31 @@
-# Homebrew-Formula (CLI) für PoisonZero. `brew install jonsmallhill/tap/poisonzero`.
-# NICHT von Hand pflegen: wird vom Release-Workflow regeneriert
-# (scripts/update-homebrew-formula.js im Haupt-Repo).
+# Homebrew-Formula (CLI) für PoisonZero. `brew install poisonzero-com/tap/poisonzero`.
+# NICHT von Hand pflegen: wird stündlich vom Tap-Workflow bump.yml regeneriert
+# (scripts/update-homebrew-formula.js, Kopie aus dem Haupt-Repo).
 class Poisonzero < Formula
   desc "Protects AI agent memory files from poisoning (fail-closed, AI-scored)"
   homepage "https://poisonzero.com"
-  version "1.16.111"
+  version "1.16.112"
   license :cannot_represent
 
   on_macos do
     on_arm do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-darwin-arm64"
-      sha256 "42f2c62f94eaa9562bea8fe6c164abfb695f9ccfc4fc9483f9cf9324b22f6597"
+      sha256 "77893908cb92888b30e3fadf19dc7d58dc4960d19a4379e4c6aa2ddf0981be90"
     end
     on_intel do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-darwin-amd64"
-      sha256 "1a2aa870e2f1e6bf7d553ef0615f5e46037f5404032549ef8234c2735fe67193"
+      sha256 "1aac9905ebdc5883186ba86acfd651772b1da4a4dd7a11f0bece0982962a6ddf"
     end
   end
 
   on_linux do
     on_arm do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-linux-arm64"
-      sha256 "bd91fd06c37a053e0be0478f3d08568a257f7a773e0c0458ca415d391ea5d9bd"
+      sha256 "5408c97cff5c093f676ca1d0bf88cc947c361dd52621417c0168a852365cd783"
     end
     on_intel do
       url "https://poisonzero.com/dl/v#{version}/poisonzero-linux-amd64"
-      sha256 "68a7bb6e0c77980ed451575856f21039c5847b499d02e93a79b1e41de96fc43e"
+      sha256 "7a26cd58ebc22cb57a00e36ae2887c54de0069b072aafae9c597d7b474737e14"
     end
   end
 
